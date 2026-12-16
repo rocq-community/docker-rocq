@@ -4,7 +4,7 @@ active: true
 docker_repo: "rocq/rocq-prover"
 vars:
   # TODO: Update when appropriate
-  rocq_latest: "9.3.0"
+  rocq_latest: "9.3.1"
   rocq_stdlib: "9.2.0"
 args:
   BUILD_DATE: "{defaults[build_date]}"
@@ -131,15 +131,15 @@ images:
         - tag: "{matrix[rocq]}-native-ocaml-{matrix[base][%.*-*]}-flambda"
           if: "{matrix[base]} != {matrix[default]}"
   ################################################################
-  ## rocq/rocq-prover:9.3.0
-  ## rocq/rocq-prover:9.3.0-ocaml-5.3.0-flambda
-  ## rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda
+  ## rocq/rocq-prover:9.3.1
+  ## rocq/rocq-prover:9.3.1-ocaml-5.3.0-flambda
+  ## rocq/rocq-prover:9.3.1-ocaml-5.4.1-flambda
   ## rocq/rocq-prover:latest
   - matrix:
       default: ["4.14.2-flambda"]
       # only *-flambda switches
       base: ["4.14.2-flambda", "5.3.0-flambda", "5.4.1-flambda"]
-      rocq: ["9.3.0"]
+      rocq: ["9.3.1"]
     build: &build_rocq_stable_current
       context: "./rocq"
       dockerfile: "./stable/Dockerfile"
@@ -156,7 +156,7 @@ images:
         - tag: "{matrix[rocq]}-ocaml-{matrix[base]}"
         # abbreviated tag (*-ocaml-4.14-flambda, *-ocaml-5.3-flambda)
         - tag: "{matrix[rocq][%.*]}-ocaml-{matrix[base][%.*-*]}-flambda"
-        # default tag (9.3.0)
+        # default tag (9.3.1)
         - tag: "{matrix[rocq]}"
           if: "{matrix[base]} == {matrix[default]}"
         # abbreviated tag (9.3)
@@ -171,13 +171,13 @@ images:
           if:
             - "{matrix[rocq]} == {vars[rocq_latest]}"
             - "{matrix[base]} == {matrix[default]}"
-  ## rocq/rocq-prover:9.3.0-native
+  ## rocq/rocq-prover:9.3.1-native
   ## rocq/rocq-prover:latest-native-flambda
   ## rocq/rocq-prover:latest-native
   - matrix:
       default: ["4.14.2"]
       base: ["4.14.2", "4.14.2-flambda"]
-      rocq: ["9.3.0"]
+      rocq: ["9.3.1"]
     build:
       <<: *build_rocq_stable_current
       args:
@@ -195,10 +195,10 @@ images:
         # abbreviated tag (*-ocaml-4.14-flambda)
         - tag: "{matrix[rocq][%.*]}-native-ocaml-{matrix[base][%.*-*]}-flambda"
           if: "{matrix[base]} != {matrix[default]}" # -flambda
-        # default tag (9.3.0-native)
+        # default tag (9.3.1-native)
         - tag: "{matrix[rocq]}-native"
           if: "{matrix[base]} == {matrix[default]}"
-        # default tag (9.3.0-native-flambda)
+        # default tag (9.3.1-native-flambda)
         - tag: "{matrix[rocq]}-native-flambda"
           if: "{matrix[base]} != {matrix[default]}" # -flambda
         # abbreviated tag (9.3-native)
@@ -226,16 +226,16 @@ images:
           if:
             - "{matrix[rocq]} == {vars[rocq_latest]}"
             - "{matrix[base]} != {matrix[default]}" # -flambda
-  ## rocq/rocq-prover:9.3.0-native-ocaml-5.3.0
-  ## rocq/rocq-prover:9.3.0-native-ocaml-5.3.0-flambda
+  ## rocq/rocq-prover:9.3.1-native-ocaml-5.3.0
+  ## rocq/rocq-prover:9.3.1-native-ocaml-5.3.0-flambda
   # Kept apart from the block above: its "!= default" conditions assume
   # exactly 2 bases (X and X-flambda), so adding 5.3.0 there would
-  # mislabel tags and generate duplicates (e.g. 9.3.0-native-flambda).
+  # mislabel tags and generate duplicates (e.g. 9.3.1-native-flambda).
   # No short tags (9.3-native, latest-native...) here: they stay on 4.14.
   - matrix:
       default: ["5.3.0"]
       base: ["5.3.0", "5.3.0-flambda"]
-      rocq: ["9.3.0"]
+      rocq: ["9.3.1"]
     build: &build_rocq_stable_native_ocaml5
       <<: *build_rocq_stable_current
       args:
@@ -247,7 +247,7 @@ images:
         ROCQ_EXTRA_OPAM: "rocq-native rocq-bignums"
         ROCQ_STDLIB_VERSION: "{vars[rocq_stdlib]}"
       tags:
-        # full tag (9.3.0-native-ocaml-5.3.0, 9.3.0-native-ocaml-5.3.0-flambda)
+        # full tag (9.3.1-native-ocaml-5.3.0, 9.3.1-native-ocaml-5.3.0-flambda)
         - tag: "{matrix[rocq]}-native-ocaml-{matrix[base]}"
         # abbreviated tag (9.3-native-ocaml-5.3)
         - tag: "{matrix[rocq][%.*]}-native-ocaml-{matrix[base][%.*]}"
@@ -265,21 +265,21 @@ images:
           if:
             - "{matrix[rocq]} == {vars[rocq_latest]}"
             - "{matrix[base]} != {matrix[default]}" # -flambda
-  ## rocq/rocq-prover:9.3.0-native-ocaml-5.4.1
-  ## rocq/rocq-prover:9.3.0-native-ocaml-5.4.1-flambda
+  ## rocq/rocq-prover:9.3.1-native-ocaml-5.4.1
+  ## rocq/rocq-prover:9.3.1-native-ocaml-5.4.1-flambda
   # Same build as the OCaml 5.3 native block above (keeper's "if" only
   # supports ==/!=, hence one block per OCaml 5 version).
   - matrix:
       default: ["5.4.1"]
       base: ["5.4.1", "5.4.1-flambda"]
-      rocq: ["9.3.0"]
+      rocq: ["9.3.1"]
     build: *build_rocq_stable_native_ocaml5
-  ## rocq/rocq-prover:9.2.0
+  ## rocq/rocq-prover:9.2.1
   - matrix:
       default: ["4.14.2-flambda"]
       # only *-flambda switches
       base: ["4.14.2-flambda"]
-      rocq: ["9.2.0"]
+      rocq: ["9.2.1"]
     build: &build_rocq_stable_9_2
       context: "./rocq"
       dockerfile: "./stable/Dockerfile"
@@ -298,17 +298,17 @@ images:
         - tag: "{matrix[rocq]}-ocaml-{matrix[base]}"
         # abbreviated tag (*-ocaml-4.14-flambda)
         - tag: "{matrix[rocq][%.*]}-ocaml-{matrix[base][%.*-*]}-flambda"
-        # default tag (9.2.0)
+        # default tag (9.2.1)
         - tag: "{matrix[rocq]}"
           if: "{matrix[base]} == {matrix[default]}"
         # abbreviated tag (9.2)
         - tag: "{matrix[rocq][%.*]}"
           if: "{matrix[base]} == {matrix[default]}"
-  ## rocq/rocq-prover:9.2.0-native
+  ## rocq/rocq-prover:9.2.1-native
   - matrix:
       default: ["4.14.2"]
       base: ["4.14.2", "4.14.2-flambda"]
-      rocq: ["9.2.0"]
+      rocq: ["9.2.1"]
     build:
       <<: *build_rocq_stable_9_2
       args:
@@ -326,10 +326,10 @@ images:
         # abbreviated tag (*-ocaml-4.14-flambda)
         - tag: "{matrix[rocq][%.*]}-native-ocaml-{matrix[base][%.*-*]}-flambda"
           if: "{matrix[base]} != {matrix[default]}" # -flambda
-        # default tag (9.2.0-native)
+        # default tag (9.2.1-native)
         - tag: "{matrix[rocq]}-native"
           if: "{matrix[base]} == {matrix[default]}"
-        # default tag (9.2.0-native-flambda)
+        # default tag (9.2.1-native-flambda)
         - tag: "{matrix[rocq]}-native-flambda"
           if: "{matrix[base]} != {matrix[default]}" # -flambda
         # abbreviated tag (9.2-native)
